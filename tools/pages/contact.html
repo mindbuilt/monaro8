@@ -5,9 +5,10 @@
         <fieldset>
           <legend>What’s this about?</legend>
           <div class="routes">
-            <div class="route"><input type="radio" name="route" id="r-cobuild" value="cobuild" data-label="Venture co-build or partnership" checked><label for="r-cobuild"><span class="r-mark" aria-hidden="true"></span><span class="r-name">Build something together</span><span class="r-desc">You know a problem first-hand, or your business works in one of these areas.</span></label></div>
+            <div class="route"><input type="radio" name="route" id="r-business" value="business" data-label="My business" checked><label for="r-business"><span class="r-mark" aria-hidden="true"></span><span class="r-name">My business</span><span class="r-desc">A 90-day plan, a build, or a part-time digital lead.</span></label></div>
+            <div class="route"><input type="radio" name="route" id="r-advisory" value="advisory" data-label="Advisory or a program"><label for="r-advisory"><span class="r-mark" aria-hidden="true"></span><span class="r-name">Advisory or a program</span><span class="r-desc">Strategy, a business case or a program, often for a Canberra agency or company.</span></label></div>
+            <div class="route"><input type="radio" name="route" id="r-cobuild" value="cobuild" data-label="Venture co-build or partnership"><label for="r-cobuild"><span class="r-mark" aria-hidden="true"></span><span class="r-name">Build something together</span><span class="r-desc">You know a problem first-hand, or your business works in one of our areas.</span></label></div>
             <div class="route"><input type="radio" name="route" id="r-venture" value="venture" data-label="Question about a project"><label for="r-venture"><span class="r-mark" aria-hidden="true"></span><span class="r-name">One of the projects</span><span class="r-desc">Press, investment, or a question about {{ventureNames}}.</span></label></div>
-            <div class="route"><input type="radio" name="route" id="r-advisory" value="advisory" data-label="Selective strategic advisory"><label for="r-advisory"><span class="r-mark" aria-hidden="true"></span><span class="r-name">Advisory work</span><span class="r-desc">A product or digital job, usually for a Canberra agency or business.</span></label></div>
           </div>
         </fieldset>
 
@@ -15,8 +16,8 @@
           <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><span class="err" id="name-err" aria-live="polite"></span></div>
           <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><span class="err" id="email-err" aria-live="polite"></span></div>
         </div>
-        <div class="field"><label for="organisation">Organisation <span class="opt">(optional)</span></label><input id="organisation" name="organisation" autocomplete="organization"></div>
-        <div class="field"><label for="message">What’s it about?</label><textarea id="message" name="message" required aria-describedby="message-err" placeholder="What’s the problem, who’s it affecting, and where’s it at?"></textarea><span class="err" id="message-err" aria-live="polite"></span></div>
+        <div class="field"><label for="organisation">Business or organisation <span class="opt">(optional)</span></label><input id="organisation" name="organisation" autocomplete="organization"></div>
+        <div class="field"><label for="message">What’s it about?</label><textarea id="message" name="message" required aria-describedby="message-err" placeholder="What does the business do, what’s getting in the way, and where’s it at?"></textarea><span class="err" id="message-err" aria-live="polite"></span></div>
         <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <div class="form-foot">

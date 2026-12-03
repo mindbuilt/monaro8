@@ -449,7 +449,7 @@ main { position: relative; z-index: 1; }
 
 .enquiry fieldset { border: 0; margin: 0 0 var(--s4); padding: 0; }
 .enquiry legend { font-weight: 600; font-size: 1.125rem; margin-bottom: 12px; padding: 0; }
-.routes { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule-dark-strong); border-left: 1px solid var(--rule-dark-strong); }
+.routes { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--rule-dark-strong); border-left: 1px solid var(--rule-dark-strong); }
 .route { position: relative; border-right: 1px solid var(--rule-dark-strong); border-bottom: 1px solid var(--rule-dark-strong); }
 .route input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .route label { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 16px 18px; cursor: pointer; transition: background-color .2s; }
@@ -564,3 +564,25 @@ a .ico, .go .ico { margin-left: 0.3em; }
 .bench-status { color: var(--ink-muted); padding-top: 3px; }
 .bench-status[data-status="building"] { color: var(--accent-gold-ink); }
 @media (max-width: 900px) { .bench { grid-template-columns: 1fr; } }
+
+/* Work with us: prices, proof strip, small notes */
+.method .price { display: block; margin-top: 4px; font-size: 0.8125rem; color: var(--accent-gold-ink); letter-spacing: 0.02em; }
+.page-hero .hero-actions { margin-top: var(--s4); }
+.proof-strip { border-bottom: 1px solid var(--rule-dark); }
+.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+.proof div { padding: var(--s3) var(--s3) var(--s3) 0; }
+.proof div + div { padding-left: var(--s3); border-left: 1px solid var(--rule-dark); }
+.proof dt { color: var(--ink-muted); }
+.proof dd { margin: 6px 0 0; color: var(--ink-primary); font-size: 0.9375rem; line-height: 1.45; }
+.ventures-home .intro .intro-note { margin-top: var(--s4); }
+.ventures-home .intro .intro-note a { color: var(--accent-alpine-gold); }
+@media (max-width: 900px) {
+  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .proof div:nth-child(n+3) { border-top: 1px solid var(--rule-dark); }
+}
+@media (max-width: 520px) {
+  .proof { grid-template-columns: 1fr; }
+  .proof div, .proof div + div { padding-left: 0; border-left: 0; }
+  .proof div + div { border-top: 1px solid var(--rule-dark); }
+}

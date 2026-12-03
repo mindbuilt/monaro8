@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-11-20",
+  "asOf": "2026-12-03",
   "ventures": {
     "smeasy": {
-      "commits": 219,
+      "commits": 229,
       "first": "2026-08-19"
     },
     "zerraledger": {
-      "commits": 62,
+      "commits": 63,
       "first": "2026-11-05"
     },
     "batteryme": {
@@ -14,11 +14,11 @@
       "first": "2026-09-18"
     },
     "allflights": {
-      "commits": 341,
+      "commits": 402,
       "first": "2026-09-05"
     },
     "zerra": {
-      "commits": 568,
+      "commits": 595,
       "first": "2026-03-26"
     }
   }

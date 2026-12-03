@@ -104,7 +104,7 @@
         const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
-        show('Sent. We read every enquiry and reply within one business day.', 'ok');
+        show('Thanks. We’ve got your note and will reply within one business day.', 'ok');
       } catch {
         show('That didn’t send, and nothing was lost: your words are still in the form. Try again, or email hello@monaro8.com.au directly.', 'bad');
       } finally {

@@ -1,11 +1,90 @@
 {
   "redirects": [
-    { "source": "/services", "destination": "/advisory/", "permanent": true },
-    { "source": "/services/", "destination": "/advisory/", "permanent": true },
-    { "source": "/about", "destination": "/thesis/", "permanent": true },
-    { "source": "/about/", "destination": "/thesis/", "permanent": true }
+    {
+      "source": "/build.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?opencounty\\.com\\.au"
+        }
+      ],
+      "destination": "https://monaro8.com.au/work/",
+      "permanent": true
+    },
+    {
+      "source": "/growth.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?opencounty\\.com\\.au"
+        }
+      ],
+      "destination": "https://monaro8.com.au/work/#get-found",
+      "permanent": true
+    },
+    {
+      "source": "/advisory.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?opencounty\\.com\\.au"
+        }
+      ],
+      "destination": "https://monaro8.com.au/advisory/",
+      "permanent": true
+    },
+    {
+      "source": "/programs.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?opencounty\\.com\\.au"
+        }
+      ],
+      "destination": "https://monaro8.com.au/advisory/#programs",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?opencounty\\.com\\.au"
+        }
+      ],
+      "destination": "https://monaro8.com.au/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/advisory/",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "/advisory/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/thesis/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/thesis/",
+      "permanent": true
+    }
   ],
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
   ]
 }

@@ -3,9 +3,9 @@
 //   node tools/build.mjs            rebuild every page from tools/data/*.json
 //   node tools/build.mjs --no-git   skip counting commits in the local venture repos (use tools/data/stats.json)
 //
-// Writes: index.html, ventures/index.html, thesis/index.html, contact/index.html,
+// Writes: index.html, work/index.html, ventures/index.html, thesis/index.html, advisory/index.html, contact/index.html,
 //         llms.txt, sitemap.xml, tools/data/stats.json
-// Hand-edited and not generated: styles.css, script.js, terrain.js, tools/pages/*.html (Thesis/Contact copy).
+// Hand-edited and not generated: styles.css, script.js, terrain.js, tools/pages/*.html (Work, Thesis, Advisory, Contact copy).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -86,10 +86,10 @@ const mapPos = (la, lo) => { const [u, v] = toUV(la, lo); return [((u * 1024 - 6
 
 // ── shared chrome ────────────────────────────────
 const SITE = 'https://monaro8.com.au';
-const NAV = [['/ventures/', 'Ventures'], ['/thesis/', 'How we work'], ['/contact/', 'Contact']];
-const FOOTER_SITE = [['/ventures/', 'Ventures'], ['/thesis/', 'How we work'], ['/advisory/', 'Advisory'], ['/contact/', 'Contact']];
+const NAV = [['/work/', 'Work with us'], ['/ventures/', 'Ventures'], ['/advisory/', 'Advisory'], ['/thesis/', 'How we work'], ['/contact/', 'Contact']];
+const FOOTER_SITE = NAV;
 
-function head({ title, desc, path: p, og, ld, extraHead = '' }) {
+function head({ title, desc, ogTitle = title, ogDesc = desc, path: p, og, ld, extraHead = '' }) {
   return `<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -110,8 +110,8 @@ function head({ title, desc, path: p, og, ld, extraHead = '' }) {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MONARO8">
 <meta property="og:locale" content="en_AU">
-<meta property="og:title" content="${attr(title)}">
-<meta property="og:description" content="${attr(desc)}">
+<meta property="og:title" content="${attr(ogTitle)}">
+<meta property="og:description" content="${attr(ogDesc)}">
 <meta property="og:url" content="${SITE}${p}">
 <meta property="og:image" content="${SITE}/og/${og}.png">
 <meta property="og:image:width" content="1200">
@@ -151,7 +151,7 @@ const footer = () => `
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div><a class="wordmark" href="/">MONARO<b>8</b></a><span>Independent venture builder</span><span class="mono">36.2355° S 149.1257° E</span></div>
+      <div><a class="wordmark" href="/">MONARO<b>8</b></a><span>Useful software, built in Cooma.</span><span class="mono">36.2355° S 149.1257° E</span></div>
       <div><span class="label">Site</span>${FOOTER_SITE.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</div>
       <div><span class="label">Ventures</span>${ventures.map(v => `<a href="${v.url}" rel="noopener">${esc(v.name)}</a>`).join('')}</div>
       <div><span class="label">Contact</span><a href="mailto:hello@monaro8.com.au">hello@monaro8.com.au</a><span>Cooma NSW 2630</span><a href="https://olivermoran.com.au" rel="noopener">olivermoran.com.au</a></div>
@@ -167,32 +167,35 @@ const footer = () => `
 
 const page = (opts, body) => head(opts) + `\n<main id="main">\n${body}\n</main>\n` + footer();
 
-const pageHero = (h1, lede, meta) => `
+const pageHero = (h1, lede, meta, actions = '') => `
   <section class="page-hero" aria-labelledby="page-title">
     <div class="contours contours--dark" data-contours></div>
     <div class="wrap">
       <h1 id="page-title">${h1}</h1>
-      <p class="hero-lede">${lede}</p>
+      <p class="hero-lede">${lede}</p>${actions ? `
+      <div class="hero-actions">${actions}</div>` : ''}
       <div class="ph-meta">${meta.map(([cls, t]) => `<span class="${cls}">${t}</span>`).join('')}</div>
     </div>
   </section>
 `;
 
 const orgLd = {
-  '@type': 'Organization',
+  '@type': 'ProfessionalService',
   '@id': `${SITE}/#organization`,
   name: 'MONARO8',
   legalName: 'Open County Pty Ltd',
+  alternateName: 'Open County',
   url: `${SITE}/`,
   logo: `${SITE}/favicon.svg`,
   image: `${SITE}/og/home.png`,
-  description: 'Independent venture builder in Cooma, Snowy Monaro, NSW. MONARO8 finds what wastes people’s time and builds software businesses that fix it.',
+  description: 'Digital, AI and software studio in Cooma, NSW. A part-time head of digital for established regional businesses, independent advisory for agencies and organisations, and its own software products.',
   email: 'hello@monaro8.com.au',
   taxID: '19 679 154 557',
   founder: { '@id': `${SITE}/thesis/#oliver-moran` },
   address: { '@type': 'PostalAddress', addressLocality: 'Cooma', addressRegion: 'NSW', postalCode: '2630', addressCountry: 'AU' },
   location: { '@type': 'Place', name: 'Cooma, Snowy Monaro', geo: { '@type': 'GeoCoordinates', latitude: -36.2355, longitude: 149.1257, elevation: '795 m' } },
-  areaServed: [{ '@type': 'City', name: 'Canberra' }, { '@type': 'State', name: 'New South Wales' }, { '@type': 'Country', name: 'Australia' }],
+  areaServed: [{ '@type': 'Place', name: 'Snowy Monaro' }, { '@type': 'City', name: 'Canberra' }, { '@type': 'State', name: 'New South Wales' }],
+  priceRange: '$$$',
   sameAs: ['https://olivermoran.com.au'],
 };
 const venturesList = {
@@ -266,11 +269,11 @@ ${markers}
     <div class="contours contours--dark" data-contours></div>
     <div class="wrap">
       <div>
-        <h1 id="hero-title">Useful software, built in&nbsp;Cooma.</h1>
-        <p class="hero-lede">MONARO8 builds and runs its own web projects out of Cooma. AI tools let a small outfit build what used to take a big team, and keep the price honest. ${cap(word(N))} so far: ${stageSentence}.</p>
+        <h1 id="hero-title">Find what’s wasting your time. Build the&nbsp;fix.</h1>
+        <p class="hero-lede">We build our own software in Cooma, and we do the same for established businesses across the Snowy Monaro, Canberra and regional NSW. Fifteen years of big-company digital experience, without the big-company price.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#ventures">See the ventures <span class="arr">${ICON.down}</span></a>
-          <a class="link-quiet" href="/contact/">Get in touch</a>
+          <a class="btn btn-gold" href="/contact/?route=business">Book a 30-minute chat <span class="arr">${ICON.right}</span></a>
+          <a class="link-quiet" href="#ventures">See what we’ve built</a>
         </div>
       </div>
 
@@ -279,7 +282,7 @@ ${markers}
           <span>MONARO8 · Sheet Cooma</span>
           <svg viewBox="0 0 18 22" aria-hidden="true"><path d="M9 1 L15 20 L9 15 L3 20 Z" fill="none" stroke="#C5A880"/><path d="M9 1 L9 15 L3 20 Z" fill="#C5A880"/></svg>
         </div>
-        <div class="label tb-tag"><span>Independent venture builder // Snowy Monaro, NSW</span></div>
+        <div class="label tb-tag"><span>Useful software, built in Cooma.</span></div>
         <div><span>Datum</span><strong>36.2355° S 149.1257° E</strong></div>
         <div><span>Cooma</span><strong>795 M ASL</strong></div>
         <div><span>Sheet</span><strong>${dem.widthKm} × ${dem.heightKm} KM</strong></div>
@@ -287,6 +290,36 @@ ${markers}
         <div class="tb-scale"><span>Scale at Cooma</span><span class="sb"><svg class="sb-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9.5H100M0 3V10M50 6V10M100 3V10"/><rect x="0" y="7.5" width="50" height="2"/></svg><span class="sb-label">5 km</span></span></div>
         <div><span class="tb-src">Elevation: SRTM via AWS Terrain Tiles</span></div>
       </aside>
+    </div>
+  </section>
+
+  <section class="sheet proof-strip" aria-label="At a glance">
+    <div class="wrap">
+      <dl class="proof">
+        <div><dt class="label">Previously</dt><dd>Qantas · IAG/NRMA · MetLife · Equifax</dd></div>
+        <div><dt class="label">Built and running</dt><dd>${names.join(' · ')}</dd></div>
+        <div><dt class="label">Shipped</dt><dd class="mono">${num(commitTotal)} commits since ${firstDates.length ? MON[+firstDates[0].slice(5, 7) - 1] + ' ' + firstDates[0].slice(0, 4) : ''}</dd></div>
+        <div><dt class="label">Base</dt><dd>Cooma NSW 2630</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sheet section" id="offer" aria-labelledby="offer-title">
+    <div class="wrap">
+      <div class="survey-rule"></div>
+      <div class="read">
+        <h2 id="offer-title">For businesses without a head of&nbsp;digital.</h2>
+        <div class="prose">
+          <p class="lead">You’ve been going a while. You’ve got a team. You know the website, the quoting and the admin could work a lot harder. You just haven’t got anyone whose job it is. That’s the gap we fill.</p>
+          <ol class="method">
+            <li><div><h3>The 90-day plan</h3><span class="price mono">From $2,500</span><p>Where you’re losing time and customers, and the top fixes, with what each costs and saves.</p></div></li>
+            <li><div><h3>The build</h3><span class="price mono">From $5,000</span><p>We build the fixes. Fixed scope, fixed price, done in weeks.</p></div></li>
+            <li><div><h3>Your digital lead</h3><span class="price mono">From $3,000 a month</span><p>Two days a month as the digital lead you don’t have.</p></div></li>
+          </ol>
+          <p>Prices ex GST.</p>
+          <a class="link-quiet link-ink" href="/work/">How it works</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -298,6 +331,7 @@ ${markers}
           <h2 id="ventures-title">What’s been built so&nbsp;far.</h2>
           <p>Each one started with something that bugs people: rosters on paper, carbon questions in tenders, battery quotes by ring-around, flight status behind a login, public data nobody can find.</p>
           <a class="link-quiet" href="/ventures/">What each one does and how it’s built</a>
+          <p class="intro-note">The same approach works inside your business. <a href="/work/">Work with us</a></p>
         </div>
 
         <div class="wp-grid">${grid}
@@ -330,12 +364,12 @@ ${benchSection()}
       <div class="place">
         <div class="place-copy">
           <h2 id="place-title">Who’s behind&nbsp;it.</h2>
-          <p><strong>Oliver Moran.</strong> Fifteen years leading product teams at Qantas, IAG/NRMA, MetLife and Equifax, then Founder in Residence at Antler Singapore, and EnergyLab. Recently elected President of the Cooma Chamber of Commerce.</p>
+          <p><strong>Oliver Moran.</strong> Fifteen years leading product teams at Qantas, IAG/NRMA, MetLife and Equifax, then Founder in Residence at Antler Singapore and an EnergyLab Charge alumnus. Recently elected President of the Cooma Chamber of Commerce.</p>
           <p>Cooma’s a working town. People here run small businesses, work trades and drive a long way for most things. They haven’t got time for software that’s overpriced or hard to use, and neither have we.</p>
           <dl class="creds">
             <div><dt class="label">Previously</dt><dd>Qantas · IAG/NRMA · MetLife · Equifax</dd></div>
             <div><dt class="label">Programs</dt><dd>Antler Singapore · EnergyLab</dd></div>
-            <div><dt class="label">Study</dt><dd>MBA (Technology &amp; Digital Strategy) · BA Informatics, University of Sydney</dd></div>
+            <div><dt class="label">Study</dt><dd>MBA (Technology &amp; Digital Strategy) · BA (Sociology), University of Sydney</dd></div>
             <div><dt class="label">Community</dt><dd>President, Cooma Chamber of Commerce</dd></div>
             <div><dt class="label">Base</dt><dd>Cooma NSW 2630</dd></div>
           </dl>
@@ -365,13 +399,23 @@ ${mapMarks}
     </div>
   </section>
 
+  <section class="sheet section" id="advisory-teaser" aria-labelledby="teaser-title">
+    <div class="wrap read">
+      <h2 id="teaser-title">Bigger organisation?</h2>
+      <div class="prose">
+        <p class="lead">We also advise Canberra agencies, companies and regional organisations on digital strategy, AI, business cases and stuck programs.</p>
+        <a class="link-quiet link-ink" href="/advisory/">Advisory</a>
+      </div>
+    </div>
+  </section>
+
   <section class="window closing" id="closing" aria-labelledby="closing-title">
     <div class="contours contours--dark" data-contours></div>
     <div class="wrap">
       <h2 id="closing-title">Got a problem that needs&nbsp;fixing?</h2>
-      <p>Want to build something together, partner up, or ask about one of the projects? Send a short note.</p>
+      <p>Tell us what’s getting in the way. A 30-minute chat, no cost and no pitch, and a straight answer on whether we can help.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="/contact/">Get in touch <span class="arr">${ICON.right}</span></a>
+        <a class="btn btn-gold" href="/contact/?route=business">Book a 30-minute chat <span class="arr">${ICON.right}</span></a>
       </div>
     </div>
   </section>
@@ -385,8 +429,10 @@ ${mapMarks}
 } }
 </script>`;
   const html = head({
-    title: 'MONARO8 | Independent venture builder, Cooma NSW',
-    desc: `MONARO8 builds and runs web projects out of Cooma, NSW: ${nameList}. An independent venture builder using AI tools to do more with a small team.`,
+    title: 'MONARO8 | Digital and AI for regional business, Cooma NSW',
+    desc: 'We find what’s costing your business time and customers, and build the fix. Fifteen years of big-company digital, five products of our own. Based in Cooma.',
+    ogTitle: 'Find what’s wasting your time. Build the fix. | MONARO8',
+    ogDesc: 'Digital and AI for established regional businesses, from a Cooma studio that builds and runs its own software.',
     path: '/', og: 'home', extraHead: importMap,
     ld: { '@context': 'https://schema.org', '@graph': [orgLd, { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'MONARO8', publisher: { '@id': `${SITE}/#organization` }, inLanguage: 'en-AU' }, venturesList] },
   }) + body + `\n<main id="main">\n${main}\n</main>\n` + footer();
@@ -437,16 +483,19 @@ ${rows}
     [['mono', `${N} projects`], ['mono', stageShort], ['label', 'Built in Cooma']]) + sections + `
   <section class="advisory section" aria-labelledby="v-next">
     <div class="wrap read">
-      <h2 id="v-next">Working on something similar?</h2>
+      <h2 id="v-next">Want this kind of thinking in your business?</h2>
       <div class="prose">
-        <p class="lead">If you know a problem first-hand and want to build the fix together, or your business works in one of these areas, get in touch.</p>
-        <a class="btn btn-gold btn-spaced" href="/contact/?route=cobuild">Get in touch <span class="arr">${ICON.right}</span></a>
+        <p class="lead">The same approach works inside an established business: find the exact problem, build the smallest thing that fixes it, and keep improving it.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="/work/">Work with us <span class="arr">${ICON.right}</span></a>
+          <a class="link-quiet" href="/contact/?route=cobuild">Build something together</a>
+        </div>
       </div>
     </div>
   </section>`;
   write('ventures/index.html', page({
     title: `Ventures | ${names.join(', ')} | MONARO8`,
-    desc: `The ${word(N)} MONARO8 ventures: ${ventures.map(v => `${v.name} (${v.category.toLowerCase()})`).join(', ')}. Problem, thesis, build and stage for each.`,
+    desc: `${cap(word(N))} products built and running out of Cooma: ${nameList}. The problem, the idea, the build and where each one is at.`,
     path: '/ventures/', og: 'ventures',
     ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'MONARO8 ventures', url: `${SITE}/ventures/`, isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#organization` }, mainEntity: venturesList },
   }, body));
@@ -454,7 +503,7 @@ ${rows}
 
 // ── THESIS & CONTACT (copy lives in tools/pages/*.html) ──
 const fill = s => s.replace(/\{\{commitTotal\}\}/g, num(commitTotal)).replace(/\{\{commitRange\}\}/g, commitRange)
-  .replace(/\{\{ventureCount\}\}/g, cap(word(N))).replace(/\{\{ventureNames\}\}/g, esc(nameList)).replace(/\{\{iconRight\}\}/g, ICON.right);
+  .replace(/\{\{ventureCount\}\}/g, cap(word(N))).replace(/\{\{ventureCountLower\}\}/g, word(N)).replace(/\{\{ventureNames\}\}/g, esc(nameList)).replace(/\{\{iconRight\}\}/g, ICON.right);
 
 function thesisPage() {
   const body = pageHero('Find the problem. Build the&nbsp;fix.',
@@ -462,7 +511,7 @@ function thesisPage() {
     [['label', 'How we work'], ['label', 'Cooma NSW 2630'], ['mono', '36.2355° S 149.1257° E']]) + '\n  ' + fill(read('tools/pages/thesis.html'));
   write('thesis/index.html', page({
     title: 'How we work | MONARO8, Cooma NSW',
-    desc: 'How MONARO8 picks problems and builds software to fix them, using AI tools to do more with a small team. Who’s behind it, and why Cooma.',
+    desc: 'How MONARO8 picks problems and builds the fix, for its own products and for clients, using AI tools to do more with a small team. Who’s behind it, and why Cooma.',
     path: '/thesis/', og: 'thesis',
     ld: { '@context': 'https://schema.org', '@graph': [
       { '@type': 'AboutPage', name: 'Thesis and approach', url: `${SITE}/thesis/`, isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#organization` } },
@@ -476,32 +525,55 @@ function thesisPage() {
 
 function contactPage() {
   const body = pageHero('Get in touch.',
-    'A few lines about what you’re working on is plenty. You’ll hear back within one business day.',
+    'A few lines about what you’re working on is plenty. You’ll hear back within one business day, and the first 30-minute chat is free.',
     [['label', 'Cooma NSW 2630'], ['label', 'Reply within one business day']]) + '\n  ' + fill(read('tools/pages/contact.html'));
   write('contact/index.html', page({
     title: 'Contact | MONARO8',
-    desc: `Start an enquiry with MONARO8: venture co-build or partnership, a question about ${nameList}, or selective strategic advisory.`,
+    desc: 'Get in touch with MONARO8 about your business, an advisory job or program, building something together, or one of the projects. Reply within one business day.',
     path: '/contact/', og: 'contact',
     ld: { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact MONARO8', url: `${SITE}/contact/`, isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#organization` } },
   }, body));
 }
 
 function advisoryPage() {
-  const body = pageHero('Independent digital and product advice for&nbsp;Canberra.',
-    'Digital strategy, AI and product leadership from someone who builds this stuff for a living. For government agencies and businesses that want an experienced person, not a big consulting firm.',
-    [['label', 'Digital strategy'], ['label', 'Product leadership'], ['label', 'AI and delivery'], ['label', 'Canberra · NSW · remote']]) + '\n  ' + fill(read('tools/pages/advisory.html'));
+  const body = pageHero('Independent digital and product advice, for Canberra and the&nbsp;regions.',
+    'Digital strategy, AI, business cases and product leadership from someone who builds this stuff for a living. For government agencies, companies and regional organisations that want an experienced person, not a big consulting firm.',
+    [['label', 'Digital strategy'], ['label', 'Product leadership'], ['label', 'Business cases'], ['label', 'Programs'], ['label', 'Canberra · NSW · remote']]) + '\n  ' + fill(read('tools/pages/advisory.html'));
   write('advisory/index.html', page({
-    title: 'Independent digital advisory, Canberra | Digital strategy & product leadership | MONARO8',
-    desc: 'Independent digital advisory for Canberra public-sector agencies and enterprises: digital strategy, AI strategy, platform decisions and fractional product leadership, from a senior practitioner rather than a Big Four firm.',
+    title: 'Digital & AI Advisory, Canberra and Regional NSW | MONARO8',
+    desc: 'Independent digital strategy, AI, product leadership, business cases and program delivery for Canberra agencies, companies and regional organisations. Scoped and quoted.',
+    ogTitle: 'Independent digital and product advice | MONARO8',
+    ogDesc: 'Digital strategy, AI, business cases and program delivery from someone who builds this stuff for a living.',
     path: '/advisory/', og: 'advisory',
     ld: { '@context': 'https://schema.org', '@graph': [
       { '@type': 'ProfessionalService', '@id': `${SITE}/advisory/#service`, name: 'MONARO8 independent digital advisory', url: `${SITE}/advisory/`, provider: { '@id': `${SITE}/#organization` }, parentOrganization: { '@id': `${SITE}/#organization` },
-        description: 'Independent digital strategy, AI strategy, platform and vendor decisions, fractional product leadership and prototype delivery.',
+        description: 'Independent digital strategy, AI strategy, platform and vendor decisions, fractional product leadership, business cases, program delivery and prototypes.',
         areaServed: [{ '@type': 'City', name: 'Canberra' }, { '@type': 'State', name: 'Australian Capital Territory' }, { '@type': 'State', name: 'New South Wales' }],
         address: { '@type': 'PostalAddress', addressLocality: 'Cooma', addressRegion: 'NSW', postalCode: '2630', addressCountry: 'AU' },
         email: 'hello@monaro8.com.au',
-        hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Advisory', itemListElement: ['Digital strategy and roadmaps', 'AI strategy', 'Platform, vendor and build-or-buy decisions', 'Fractional head of product', 'Product and customer-journey reviews', 'Prototypes and AI pilots'].map(n => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n } })) } },
+        hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Advisory', itemListElement: ['Digital strategy and roadmaps', 'AI strategy', 'Platform, vendor and build-or-buy decisions', 'Fractional head of product', 'Product and customer-journey reviews', 'Business cases and funding applications', 'Program delivery and recovery', 'Prototypes and AI pilots'].map(n => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n } })) } },
       { '@type': 'WebPage', name: 'Independent digital advisory', url: `${SITE}/advisory/`, isPartOf: { '@id': `${SITE}/#website` } },
+    ] },
+  }, body));
+}
+
+// ── WORK WITH US ─────────────────────────────────
+function workPage() {
+  const body = pageHero('A head of digital for businesses that don’t have&nbsp;one.',
+    'Fifteen years leading digital at Qantas, IAG/NRMA, MetLife and Equifax, and five software products of our own. Now working directly with regional businesses that have outgrown doing it themselves. We work out what’s costing you time and customers, then build the fix.',
+    [['label', 'Plan · Build · Lead'], ['label', 'Trades · Tourism · Agtech'], ['label', 'Prices ex GST']],
+    `<a class="btn btn-gold" href="/contact/?route=business">Book a 30-minute chat <span class="arr">${ICON.right}</span></a><a class="link-quiet" href="#how">See how it works</a>`) + '\n  ' + fill(read('tools/pages/work.html'));
+  const offer = (name, price, unit) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, provider: { '@id': `${SITE}/#organization` } },
+    priceSpecification: { '@type': unit ? 'UnitPriceSpecification' : 'PriceSpecification', minPrice: price, priceCurrency: 'AUD', valueAddedTaxIncluded: false, ...(unit ? { unitText: unit } : {}) } });
+  write('work/index.html', page({
+    title: 'Digital & AI for Regional Business, Trades & Agtech | MONARO8',
+    desc: 'A 90-day plan from $2,500, the build from $5,000, and a part-time digital lead from $3,000 a month. For established regional businesses, trades and agtech. Ex GST.',
+    ogTitle: 'A head of digital for businesses that don’t have one | MONARO8',
+    ogDesc: 'Plan, build, lead. Senior digital and AI work for regional businesses, trades and agtech, from a Cooma studio that builds its own software.',
+    path: '/work/', og: 'home',
+    ld: { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'OfferCatalog', name: 'MONARO8: work with us', url: `${SITE}/work/`, itemListElement: [offer('The 90-day plan', 2500), offer('The build', 5000), offer('Your digital lead', 3000, 'MONTH')] },
+      { '@type': 'WebPage', name: 'Work with us', url: `${SITE}/work/`, isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#organization` } },
     ] },
   }, body));
 }
@@ -510,30 +582,42 @@ function advisoryPage() {
 function meta() {
   write('llms.txt', `# MONARO8
 
-> MONARO8 is an independent venture builder based in Cooma, Snowy Monaro, NSW, Australia (36.2355° S, 149.1257° E). It finds what wastes people’s time and builds software businesses that fix it, using AI tools to do more with a small team. MONARO8 is a registered business name of Open County Pty Ltd (ABN 19 679 154 557).
+> MONARO8 is a digital, AI and software studio based in Cooma, Snowy Monaro, NSW, Australia (36.2355° S, 149.1257° E). It finds what wastes people’s time and builds the fix, both as its own software products and for established regional businesses. MONARO8 is a registered business name of Open County Pty Ltd (ABN 19 679 154 557). Prices are in AUD and exclude GST.
 
-MONARO8 is led by founder Oliver Moran, who spent fifteen years leading product teams at Qantas, IAG/NRMA, MetLife and Equifax. He was Founder in Residence at Antler Singapore, is an EnergyLab alumnus, holds an MBA (Technology and Digital Strategy) from the University of Sydney, and is President of the Cooma Chamber of Commerce.
+MONARO8 is led by founder Oliver Moran, an AI product builder who spent fifteen years leading product teams at Qantas, IAG/NRMA, MetLife and Equifax. He was Founder in Residence at Antler Singapore, is an EnergyLab alumnus, holds an MBA (Technology & Digital Strategy) and a BA (Sociology) from the University of Sydney, and is President of the Cooma Chamber of Commerce.
 
-Alongside the ventures, MONARO8 provides independent digital and product advisory, mostly for Canberra public-sector and enterprise teams: digital strategy, AI strategy, platform and vendor decisions, and fractional product leadership.
+## What MONARO8 does
+
+- For established regional businesses, trades and construction firms, and agtech companies: a part-time head of digital. A 90-day plan (from $2,500, credited against the build), the build (from $5,000), and an ongoing digital lead (from $3,000 a month, three-month minimum). Search, Google Maps and AI-assistant visibility are part of every plan and build.
+- For Canberra agencies, companies and regional organisations: independent advisory on digital strategy, AI, product leadership, business cases and funding, and program delivery. Scoped and quoted.
+- Its own software products, listed below.
+
+MONARO8 does not run day-to-day social media or paid ad campaigns; it sets up tracking and strategy and refers execution to specialists.
 
 ## Pages
 
-- [Home](${SITE}/): positioning, the ventures, the Studio Ledger build log, founder and place
-- [Ventures](${SITE}/ventures/): problem, thesis, build and current stage for each venture
-- [How we work](${SITE}/thesis/): how problems are picked and built, founder background
-- [Advisory](${SITE}/advisory/): independent digital strategy, AI strategy and product leadership for Canberra public-sector and enterprise teams
-- [Contact](${SITE}/contact/): enquiry form; email hello@monaro8.com.au
+- [Home](${SITE}/): positioning, the offer in brief, the ventures, the Studio Ledger build log, founder and place
+- [Work with us](${SITE}/work/): the 90-day plan, the build and the digital lead, with prices; who it is for; search and AI visibility; FAQ
+- [Ventures](${SITE}/ventures/): problem, idea, build and current stage for each product
+- [Advisory](${SITE}/advisory/): digital strategy, AI, product leadership, business cases and programs for agencies, companies and organisations
+- [How we work](${SITE}/thesis/): how problems are picked and built, and who is behind it
+- [Contact](${SITE}/contact/): enquiry form; email hello@monaro8.com.au; reply within one business day
 
 ## Ventures
 
 ${ventures.map(v => `- [${v.name}](${v.url}) (${STAGE[v.stage].toLowerCase()}${v.operator && v.operator !== 'Open County Pty Ltd' ? `; operated by ${v.operator}` : ''}): ${v.card}`).join('\n')}
+
+## Contact
+
+- Email: hello@monaro8.com.au
+- Location: Cooma NSW 2630, Australia. Works across regional NSW and Canberra, on site or remote.
 `);
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/', '/ventures/', '/thesis/', '/advisory/', '/contact/'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${['/', '/work/', '/ventures/', '/thesis/', '/advisory/', '/contact/'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 }
 
-home(); venturesPage(); thesisPage(); advisoryPage(); contactPage(); meta();
+home(); workPage(); venturesPage(); thesisPage(); advisoryPage(); contactPage(); meta();
 console.log(`\n${N} ventures · ${stageShort} · ${num(commitTotal)} commits (${commitRange}) · ledger ${ledger.entries.length} entries`);
