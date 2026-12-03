@@ -270,7 +270,7 @@ ${markers}
     <div class="wrap">
       <div>
         <h1 id="hero-title">Find what’s wasting your time. Build the&nbsp;fix.</h1>
-        <p class="hero-lede">We build our own software in Cooma, and we do the same for established businesses across the Snowy Monaro, Canberra and regional NSW. Fifteen years of big-company digital experience, without the big-company price.</p>
+        <p class="hero-lede">We build our own software in Cooma, and we do the same for established businesses across regional Australia. Fifteen years of big-company digital experience, without the big-company price.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="/contact/?route=business">Book a 30-minute chat <span class="arr">${ICON.right}</span></a>
           <a class="link-quiet" href="#ventures">See what we’ve built</a>
@@ -364,7 +364,7 @@ ${benchSection()}
       <div class="place">
         <div class="place-copy">
           <h2 id="place-title">Who’s behind&nbsp;it.</h2>
-          <p><strong>Oliver Moran.</strong> Fifteen years leading product teams at Qantas, IAG/NRMA, MetLife and Equifax, then Founder in Residence at Antler Singapore and an EnergyLab Charge alumnus. Recently elected President of the Cooma Chamber of Commerce.</p>
+          <p><strong>MONARO8 is one person: Oliver Moran.</strong> Fifteen years leading product teams in big organisations, then Founder in Residence at Antler Singapore and an EnergyLab Charge alumnus. President of the Cooma Chamber of Commerce: board governance, advocacy to council and government, and bringing local business and community together on the things that affect them.</p>
           <p>Cooma’s a working town. People here run small businesses, work trades and drive a long way for most things. They haven’t got time for software that’s overpriced or hard to use, and neither have we.</p>
           <dl class="creds">
             <div><dt class="label">Previously</dt><dd>Qantas · IAG/NRMA · MetLife · Equifax</dd></div>
@@ -517,7 +517,7 @@ function thesisPage() {
       { '@type': 'AboutPage', name: 'Thesis and approach', url: `${SITE}/thesis/`, isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#organization` } },
       { '@type': 'Person', '@id': `${SITE}/thesis/#oliver-moran`, name: 'Oliver Moran', jobTitle: 'Founder', url: `${SITE}/thesis/`, worksFor: { '@id': `${SITE}/#organization` }, sameAs: ['https://olivermoran.com.au'],
         alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'University of Sydney' }, { '@type': 'Organization', name: 'Antler' }, { '@type': 'Organization', name: 'EnergyLab' }],
-        description: 'Fifteen years leading product teams at Qantas, IAG/NRMA, MetLife and Equifax. Founder in Residence at Antler Singapore, EnergyLab alumnus, President of the Cooma Chamber of Commerce. Founder of MONARO8 and ZerraLedger.',
+        description: 'Fifteen years leading product teams at Qantas, IAG/NRMA, MetLife and Equifax. Founder in Residence at Antler Singapore, EnergyLab alumnus. President, Cooma Chamber of Commerce. Founder of MONARO8 and ZerraLedger.',
         memberOf: { '@type': 'OrganizationRole', roleName: 'President', memberOf: { '@type': 'Organization', name: 'Cooma Chamber of Commerce' } } },
     ] },
   }, body));
@@ -584,7 +584,7 @@ function meta() {
 
 > MONARO8 is a digital, AI and software studio based in Cooma, Snowy Monaro, NSW, Australia (36.2355° S, 149.1257° E). It finds what wastes people’s time and builds the fix, both as its own software products and for established regional businesses. MONARO8 is a registered business name of Open County Pty Ltd (ABN 19 679 154 557). Prices are in AUD and exclude GST.
 
-MONARO8 is led by founder Oliver Moran, an AI product builder who spent fifteen years leading product teams at Qantas, IAG/NRMA, MetLife and Equifax. He was Founder in Residence at Antler Singapore, is an EnergyLab alumnus, holds an MBA (Technology & Digital Strategy) and a BA (Sociology) from the University of Sydney, and is President of the Cooma Chamber of Commerce.
+MONARO8 is led by founder Oliver Moran, an AI product builder who spent fifteen years leading product teams at Qantas, IAG/NRMA, MetLife and Equifax. He was Founder in Residence at Antler Singapore, is an EnergyLab alumnus, holds an MBA (Technology & Digital Strategy) and a BA (Sociology) from the University of Sydney, and is President of the Cooma Chamber of Commerce, which involves board governance, advocacy to council and government, and bringing local business and community together on the things that affect them.
 
 ## What MONARO8 does
 
@@ -610,7 +610,7 @@ ${ventures.map(v => `- [${v.name}](${v.url}) (${STAGE[v.stage].toLowerCase()}${v
 ## Contact
 
 - Email: hello@monaro8.com.au
-- Location: Cooma NSW 2630, Australia. Works across regional NSW and Canberra, on site or remote.
+- Location: Cooma NSW 2630, Australia. Works across regional Australia, from a base in Cooma, on site or remote.
 `);
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

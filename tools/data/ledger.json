@@ -1,7 +1,11 @@
 {
   "_note": "Studio Ledger, newest first. Curated by hand from each venture's git history: one plain-English line per shipped milestone. `updated` is the date shown under the table.",
-  "updated": "2026-11-20",
+  "updated": "2026-12-03",
   "entries": [
+    { "date": "2026-11-22", "venture": "allflights", "text": "Desktop rebuilt in the phone design: boards, flight pages, airports, guides and routes." },
+    { "date": "2026-11-22", "venture": "allflights", "text": "Pin a flight and find it from any page; tomorrow’s flights fall back to the timetable." },
+    { "date": "2026-11-22", "venture": "allflights", "text": "Accuracy checks against the Sydney, Melbourne, Brisbane and Gold Coast airports’ own boards." },
+    { "date": "2026-11-21", "venture": "allflights", "text": "Phone boards rebuilt: airline logos, ‘Delayed N min’ chips, faster loading in Safari." },
     { "date": "2026-11-20", "venture": "allflights", "text": "Live boards fall back to the last good data instead of failing, and bots no longer burn the flight-data quota." },
     { "date": "2026-11-17", "venture": "smeasy", "text": "Paid plans switched on: Stripe billing, Xero Payroll sync on Pro, monthly pay calendars." },
     { "date": "2026-11-16", "venture": "smeasy", "text": "Timesheet records: approved hours freeze, every change needs a reason, date-range export." },
