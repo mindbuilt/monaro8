@@ -369,7 +369,7 @@ ${benchSection()}
           <dl class="creds">
             <div><dt class="label">Previously</dt><dd>Qantas · IAG/NRMA · MetLife · Equifax</dd></div>
             <div><dt class="label">Programs</dt><dd>Antler Singapore · EnergyLab</dd></div>
-            <div><dt class="label">Study</dt><dd>MBA (Technology &amp; Digital Strategy) · BA (Sociology), University of Sydney</dd></div>
+            <div><dt class="label">Study</dt><dd>BA (Sociology) · MBA (Technology &amp; Digital Strategy), in progress · University of Sydney</dd></div>
             <div><dt class="label">Community</dt><dd>President, Cooma Chamber of Commerce</dd></div>
             <div><dt class="label">Base</dt><dd>Cooma NSW 2630</dd></div>
           </dl>
@@ -620,7 +620,7 @@ function meta() {
 
 > MONARO8 is a digital, AI and software studio based in Cooma, Snowy Monaro, NSW, Australia (36.2355° S, 149.1257° E). It finds what wastes people’s time and builds the fix, both as its own software products and for established regional businesses. MONARO8 is a registered business name of Open County Pty Ltd (ABN 19 679 154 557). Prices are in AUD and exclude GST.
 
-MONARO8 is led by founder Oliver Moran, an AI product builder who spent fifteen years leading product teams at Qantas, IAG/NRMA, MetLife and Equifax. He was Founder in Residence at Antler Singapore, is an EnergyLab alumnus, holds an MBA (Technology & Digital Strategy) and a BA (Sociology) from the University of Sydney, and is President of the Cooma Chamber of Commerce, which involves board governance, advocacy to council and government, and bringing local business and community together on the things that affect them.
+MONARO8 is led by founder Oliver Moran, an AI product builder who spent fifteen years leading product teams at Qantas, IAG/NRMA, MetLife and Equifax. He was Founder in Residence at Antler Singapore, is an EnergyLab alumnus, holds a BA (Sociology) from the University of Sydney, where he is completing an MBA (Technology & Digital Strategy), and is President of the Cooma Chamber of Commerce, which involves board governance, advocacy to council and government, and bringing local business and community together on the things that affect them.
 
 ## What MONARO8 does
 
