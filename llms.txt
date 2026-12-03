@@ -7,6 +7,7 @@ MONARO8 is led by founder Oliver Moran, an AI product builder who spent fifteen 
 ## What MONARO8 does
 
 - For established regional businesses, trades and construction firms, and agtech companies: a part-time head of digital. A 90-day plan (from $2,500, credited against the build), the build (from $5,000), and an ongoing digital lead (from $3,000 a month, three-month minimum). Search, Google Maps and AI-assistant visibility are part of every plan and build.
+- Website design and builds for businesses and brands across Australia, from $5,000 ex GST, fixed price.
 - For Canberra agencies, companies and regional organisations: independent advisory on digital strategy, AI, product leadership, business cases and funding, and program delivery. Scoped and quoted.
 - Its own software products, listed below.
 
@@ -16,6 +17,7 @@ MONARO8 does not run day-to-day social media or paid ad campaigns; it sets up tr
 
 - [Home](https://monaro8.com.au/): positioning, the offer in brief, the ventures, the Studio Ledger build log, founder and place
 - [Work with us](https://monaro8.com.au/work/): the 90-day plan, the build and the digital lead, with prices; who it is for; search and AI visibility; FAQ
+- [Websites](https://monaro8.com.au/websites/): website design and builds for businesses and brands, from $5,000 ex GST; fast, findable on Google and in AI answers, easy to update
 - [Ventures](https://monaro8.com.au/ventures/): problem, idea, build and current stage for each product
 - [Advisory](https://monaro8.com.au/advisory/): digital strategy, AI, product leadership, business cases and programs for agencies, companies and organisations
 - [How we work](https://monaro8.com.au/thesis/): how problems are picked and built, and who is behind it

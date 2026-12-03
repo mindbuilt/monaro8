@@ -3,7 +3,7 @@
 //   node tools/build.mjs            rebuild every page from tools/data/*.json
 //   node tools/build.mjs --no-git   skip counting commits in the local venture repos (use tools/data/stats.json)
 //
-// Writes: index.html, work/index.html, ventures/index.html, thesis/index.html, advisory/index.html, contact/index.html,
+// Writes: index.html, work/index.html, websites/index.html, ventures/index.html, thesis/index.html, advisory/index.html, contact/index.html,
 //         llms.txt, sitemap.xml, tools/data/stats.json
 // Hand-edited and not generated: styles.css, script.js, terrain.js, tools/pages/*.html (Work, Thesis, Advisory, Contact copy).
 
@@ -86,7 +86,7 @@ const mapPos = (la, lo) => { const [u, v] = toUV(la, lo); return [((u * 1024 - 6
 
 // ── shared chrome ────────────────────────────────
 const SITE = 'https://monaro8.com.au';
-const NAV = [['/work/', 'Work with us'], ['/ventures/', 'Ventures'], ['/advisory/', 'Advisory'], ['/thesis/', 'How we work'], ['/contact/', 'Contact']];
+const NAV = [['/work/', 'Work with us'], ['/websites/', 'Websites'], ['/ventures/', 'Ventures'], ['/advisory/', 'Advisory'], ['/thesis/', 'How we work'], ['/contact/', 'Contact']];
 const FOOTER_SITE = NAV;
 
 function head({ title, desc, ogTitle = title, ogDesc = desc, path: p, og, ld, extraHead = '' }) {
@@ -316,7 +316,7 @@ ${markers}
             <li><div><h3>The build</h3><span class="price mono">From $5,000</span><p>We build the fixes. Fixed scope, fixed price, done in weeks.</p></div></li>
             <li><div><h3>Your digital lead</h3><span class="price mono">From $3,000 a month</span><p>Two days a month as the digital lead you don’t have.</p></div></li>
           </ol>
-          <p>Prices ex GST.</p>
+          <p>Prices ex GST. Just need a website? <a href="/websites/">Websites</a></p>
           <a class="link-quiet link-ink" href="/work/">How it works</a>
         </div>
       </div>
@@ -578,6 +578,42 @@ function workPage() {
   }, body));
 }
 
+// ── WEBSITES ─────────────────────────────────────
+// Proof lines are written for this page (what each site does as a website); images come from the venture captures.
+const SITE_PROOF = [
+  ['allflights', 'Live status for every Australian domestic flight. Boards refresh every 60 seconds, with guide pages for 15 airports and pages for popular routes.'],
+  ['batteryme', 'A real installed price for a home battery. A short assessment that ends in a live installer quote, plus postcode pages built from Clean Energy Regulator data.'],
+  ['smeasy', 'Staff rostering for small businesses, with approved hours sent to Xero Payroll.'],
+  ['zerra', 'Australia’s carbon and clean energy registers in one place, with thousands of pages kept up to date from public data.'],
+];
+function websitesPage() {
+  const cards = SITE_PROOF.map(([id, text]) => { const v = byId[id]; return `
+        <a class="site-card" href="${v.url}" target="_blank" rel="noopener">
+          <figure><img src="/assets/ventures/${v.id}.webp" alt="${attr(v.alt)}" width="1200" height="750" loading="lazy" decoding="async"></figure>
+          <h3>${esc(v.name)}</h3>
+          <p>${esc(text)}</p>
+          <span class="go mono">${v.domain}${ICON.out}</span>
+        </a>`; }).join('');
+  const body = pageHero('Websites that bring in&nbsp;work.',
+    'Not just a nicer-looking site. One that loads fast on a phone, gets found on Google and in AI answers, and turns visitors into enquiries and bookings. Built in Cooma by a studio that builds and runs its own.',
+    [['mono', 'From $5,000 · ex GST'], ['label', 'Fixed price'], ['label', 'Cooma · across Australia']],
+    `<a class="btn btn-gold" href="/contact/?route=website">Book a 30-minute chat <span class="arr">${ICON.right}</span></a><a class="link-quiet" href="#built">See sites we’ve built</a>`)
+    + '\n  ' + fill(read('tools/pages/websites.html')).replace('{{siteProof}}', cards);
+  write('websites/index.html', page({
+    title: 'Website Design, Cooma & Regional Australia | MONARO8',
+    desc: 'Websites that bring in work: fast on a phone, found on Google and in AI answers, and easy to update. Built in Cooma by a studio that builds and runs its own sites. From $5,000 ex GST.',
+    ogTitle: 'Websites that bring in work | MONARO8',
+    ogDesc: 'Fast, findable websites, built in Cooma by a studio that builds and runs its own. From $5,000 ex GST.',
+    path: '/websites/', og: 'home',
+    ld: { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'Service', name: 'Website design and build', serviceType: 'Website design', url: `${SITE}/websites/`, provider: { '@id': `${SITE}/#organization` },
+        areaServed: { '@type': 'Country', name: 'Australia' },
+        offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: 5000, priceCurrency: 'AUD', valueAddedTaxIncluded: false } } },
+      { '@type': 'WebPage', name: 'Websites', url: `${SITE}/websites/`, isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#organization` } },
+    ] },
+  }, body));
+}
+
 // ── llms.txt & sitemap ───────────────────────────
 function meta() {
   write('llms.txt', `# MONARO8
@@ -589,6 +625,7 @@ MONARO8 is led by founder Oliver Moran, an AI product builder who spent fifteen 
 ## What MONARO8 does
 
 - For established regional businesses, trades and construction firms, and agtech companies: a part-time head of digital. A 90-day plan (from $2,500, credited against the build), the build (from $5,000), and an ongoing digital lead (from $3,000 a month, three-month minimum). Search, Google Maps and AI-assistant visibility are part of every plan and build.
+- Website design and builds for businesses and brands across Australia, from $5,000 ex GST, fixed price.
 - For Canberra agencies, companies and regional organisations: independent advisory on digital strategy, AI, product leadership, business cases and funding, and program delivery. Scoped and quoted.
 - Its own software products, listed below.
 
@@ -598,6 +635,7 @@ MONARO8 does not run day-to-day social media or paid ad campaigns; it sets up tr
 
 - [Home](${SITE}/): positioning, the offer in brief, the ventures, the Studio Ledger build log, founder and place
 - [Work with us](${SITE}/work/): the 90-day plan, the build and the digital lead, with prices; who it is for; search and AI visibility; FAQ
+- [Websites](${SITE}/websites/): website design and builds for businesses and brands, from $5,000 ex GST; fast, findable on Google and in AI answers, easy to update
 - [Ventures](${SITE}/ventures/): problem, idea, build and current stage for each product
 - [Advisory](${SITE}/advisory/): digital strategy, AI, product leadership, business cases and programs for agencies, companies and organisations
 - [How we work](${SITE}/thesis/): how problems are picked and built, and who is behind it
@@ -614,10 +652,10 @@ ${ventures.map(v => `- [${v.name}](${v.url}) (${STAGE[v.stage].toLowerCase()}${v
 `);
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/', '/work/', '/ventures/', '/thesis/', '/advisory/', '/contact/'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${['/', '/work/', '/websites/', '/ventures/', '/thesis/', '/advisory/', '/contact/'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 }
 
-home(); workPage(); venturesPage(); thesisPage(); advisoryPage(); contactPage(); meta();
+home(); workPage(); websitesPage(); venturesPage(); thesisPage(); advisoryPage(); contactPage(); meta();
 console.log(`\n${N} ventures · ${stageShort} · ${num(commitTotal)} commits (${commitRange}) · ledger ${ledger.entries.length} entries`);
