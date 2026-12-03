@@ -592,12 +592,12 @@ function websitesPage() {
           <figure><img src="/assets/ventures/${v.id}.webp" alt="${attr(v.alt)}" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <h3>${esc(v.name)}</h3>
           <p>${esc(text)}</p>
-          <span class="go mono">${v.domain}${ICON.out}</span>
+          <span class="go">${v.domain}<span class="visually-hidden"> (opens in a new tab)</span>${ICON.out}</span>
         </a>`; }).join('');
   const body = pageHero('Websites that bring in&nbsp;work.',
     'Not just a nicer-looking site. One that loads fast on a phone, gets found on Google and in AI answers, and turns visitors into enquiries and bookings. Built in Cooma by a studio that builds and runs its own.',
     [['mono', 'From $5,000 · ex GST'], ['label', 'Fixed price'], ['label', 'Cooma · across Australia']],
-    `<a class="btn btn-gold" href="/contact/?route=website">Book a 30-minute chat <span class="arr">${ICON.right}</span></a><a class="link-quiet" href="#built">See sites we’ve built</a>`)
+    `<a class="btn btn-gold" href="/contact/?route=website">Book a 30-minute chat <span class="arr">${ICON.right}</span></a><a class="link-quiet" href="#price">See prices</a>`)
     + '\n  ' + fill(read('tools/pages/websites.html')).replace('{{siteProof}}', cards);
   write('websites/index.html', page({
     title: 'Website Design, Cooma & Regional Australia | MONARO8',
