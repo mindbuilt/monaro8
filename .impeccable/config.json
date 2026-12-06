@@ -110,6 +110,78 @@
         ],
         "createdAt": "2026-11-19T23:17:06.043Z",
         "reason": "Founder's brief pins Inter (PRODUCT.md Brand Commitments); @font-face now self-hosted in styles.css"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "manrope",
+        "files": [
+          "clients/**"
+        ],
+        "createdAt": "2026-12-06T01:17:54.999Z",
+        "reason": "Claude: /clients/ holds client-brand previews (Cobra Beer concepts), deliberately outside MONARO8's DESIGN.md type system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cormorant garamond",
+        "files": [
+          "clients/**"
+        ],
+        "createdAt": "2026-12-06T01:17:55.013Z",
+        "reason": "Claude: /clients/ holds client-brand previews (Cobra Beer concepts), deliberately outside MONARO8's DESIGN.md type system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "anton",
+        "files": [
+          "clients/**"
+        ],
+        "createdAt": "2026-12-06T01:17:55.027Z",
+        "reason": "Claude: /clients/ holds client-brand previews (Cobra Beer concepts), deliberately outside MONARO8's DESIGN.md type system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "archivo",
+        "files": [
+          "clients/**"
+        ],
+        "createdAt": "2026-12-06T01:17:55.040Z",
+        "reason": "Claude: /clients/ holds client-brand previews (Cobra Beer concepts), deliberately outside MONARO8's DESIGN.md type system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "young serif",
+        "files": [
+          "clients/**"
+        ],
+        "createdAt": "2026-12-06T01:17:55.052Z",
+        "reason": "Claude: /clients/ holds client-brand previews (Cobra Beer concepts), deliberately outside MONARO8's DESIGN.md type system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "work sans",
+        "files": [
+          "clients/**"
+        ],
+        "createdAt": "2026-12-06T01:17:55.066Z",
+        "reason": "Claude: /clients/ holds client-brand previews (Cobra Beer concepts), deliberately outside MONARO8's DESIGN.md type system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "fraunces",
+        "files": [
+          "clients/**"
+        ],
+        "createdAt": "2026-12-06T01:17:55.079Z",
+        "reason": "Claude: /clients/ holds client-brand previews (Cobra Beer concepts), deliberately outside MONARO8's DESIGN.md type system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "clients/**"
+        ],
+        "createdAt": "2026-12-06T01:17:55.091Z",
+        "reason": "Claude: /clients/ holds client-brand previews (Cobra Beer concepts), deliberately outside MONARO8's DESIGN.md type system"
       }
     ]
   }
