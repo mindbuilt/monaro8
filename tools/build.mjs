@@ -269,7 +269,7 @@ ${markers}
     <div class="contours contours--dark" data-contours></div>
     <div class="wrap">
       <div>
-        <h1 id="hero-title">Find what’s wasting your time. Build the&nbsp;fix.</h1>
+        <h1 id="hero-title">Digital and AI, done&nbsp;properly.</h1>
         <p class="hero-lede">We build our own software in Cooma, and we do the same for established businesses across regional Australia. Fifteen years of big-company digital experience, without the big-company price.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="/contact/?route=business">Book a 30-minute chat <span class="arr">${ICON.right}</span></a>
