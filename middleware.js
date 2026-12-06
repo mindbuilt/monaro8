@@ -1,9 +1,18 @@
 // Vercel Routing Middleware: password-protects client previews under /clients/.
-// Username is the client folder name (e.g. "cobra"); the password comes from the
-// CLIENT_PREVIEW_PASSWORD environment variable in Vercel. With no password set,
-// everyone is refused (fails closed). The rest of the site is untouched.
+// Username is the client folder name (e.g. "cobra"). The password is checked
+// against CLIENT_PREVIEW_PASSWORD if that Vercel env var is set, otherwise
+// against the salted PBKDF2 hash below (the repo is public, so never put a
+// plain password here). To change it, generate a new salt + hash:
+//   node -e 'const c=require("crypto"),s=c.randomBytes(16);console.log(s.toString("hex"),c.pbkdf2Sync(process.argv[1],s,100000,32,"sha256").toString("hex"))' 'NewPassword'
+// The rest of the site is untouched.
 
 export const config = { matcher: ['/clients', '/clients/:path*'] };
+
+const PW_SALT = '64d0b4662a28c9199a5d7e5f5bf75149';
+const PW_HASH = 'ab8d9c235b4d10b088b7fb99e54ae970507aa9dbff999eef5660e5dd94557bfd';
+const PW_ITERATIONS = 100000;
+
+const verified = new Set(); // auth headers already checked in this instance
 
 function refuse() {
   return new Response('Login required.', {
@@ -23,13 +32,24 @@ function same(a, b) {
   return diff === 0;
 }
 
-export default function middleware(request) {
-  const password = process.env.CLIENT_PREVIEW_PASSWORD;
-  if (!password) return refuse();
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+const unhex = s => new Uint8Array(s.match(/../g).map(h => parseInt(h, 16)));
 
+async function passwordOk(pass) {
+  const envPw = process.env.CLIENT_PREVIEW_PASSWORD;
+  if (envPw) return same(pass, envPw);
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: unhex(PW_SALT), iterations: PW_ITERATIONS }, key, 256);
+  return same(hex(bits), PW_HASH);
+}
+
+export default async function middleware(request) {
   const client = new URL(request.url).pathname.split('/')[2] || '';
   const header = request.headers.get('authorization') || '';
   if (!client || !header.startsWith('Basic ')) return refuse();
+
+  const cacheKey = client.toLowerCase() + ' ' + header;
+  if (verified.has(cacheKey)) return; // let the request through
 
   let decoded = '';
   try { decoded = atob(header.slice(6)); } catch { return refuse(); }
@@ -38,6 +58,10 @@ export default function middleware(request) {
   const user = decoded.slice(0, colon).trim().toLowerCase();
   const pass = decoded.slice(colon + 1);
 
-  if (user === client.toLowerCase() && same(pass, password)) return; // let the request through
+  if (user === client.toLowerCase() && await passwordOk(pass)) {
+    if (verified.size > 500) verified.clear();
+    verified.add(cacheKey);
+    return; // let the request through
+  }
   return refuse();
 }
