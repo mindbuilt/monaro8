@@ -431,8 +431,8 @@ ${mapMarks}
   const html = head({
     title: 'MONARO8 | Digital and AI for regional business, Cooma NSW',
     desc: 'We find what’s costing your business time and customers, and build the fix. Fifteen years of big-company digital, five products of our own. Based in Cooma.',
-    ogTitle: 'Find what’s wasting your time. Build the fix. | MONARO8',
-    ogDesc: 'Digital and AI for established regional businesses, from a Cooma studio that builds and runs its own software.',
+    ogTitle: 'Digital and AI, done properly. | MONARO8',
+    ogDesc: 'Senior digital, AI and product work from a Cooma studio that builds and runs its own software.',
     path: '/', og: 'home', extraHead: importMap,
     ld: { '@context': 'https://schema.org', '@graph': [orgLd, { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'MONARO8', publisher: { '@id': `${SITE}/#organization` }, inLanguage: 'en-AU' }, venturesList] },
   }) + body + `\n<main id="main">\n${main}\n</main>\n` + footer();
