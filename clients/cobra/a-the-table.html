@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A · Brewed for the Table · Cobra Beer AU (spec)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--yellow:#FBC21B;--green:#1E5E3F;--leaf:#74AC4D;--gold:#8A6118;--red:#C8102E;--ink:#17211B;--muted:#55605A;--line:#E4E1D6;--bg:#FFFFFF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Work Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  img{display:block;max-width:100%}
+  .spec{background:var(--ink);color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:8px}
+  .spec a{color:var(--yellow)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  nav img{width:64px}
+  nav ul{display:flex;gap:30px;list-style:none;font-size:15px;font-weight:500}
+  nav a{color:inherit;text-decoration:none}
+  .btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+  .hero{display:grid;grid-template-columns:.9fr 1.1fr;min-height:620px;background:var(--yellow)}
+  .hero-copy{padding:72px 56px 72px max(32px,calc((100vw - 1240px)/2 + 32px));display:flex;flex-direction:column;justify-content:center}
+  .hero-copy .where{font-weight:600;color:var(--green);margin-bottom:18px}
+  h1{font-family:"Young Serif",serif;font-weight:400;font-size:clamp(52px,6.4vw,96px);line-height:1;color:var(--green);letter-spacing:-.01em}
+  .lede{font-size:20px;max-width:32ch;margin:26px 0 34px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-img{background:url(assets/cobra/cobra-660-table.jpg) center/cover}
+  section{padding:104px 0}
+  h2{font-family:"Young Serif",serif;font-weight:400;font-size:clamp(36px,4.2vw,58px);line-height:1.05;color:var(--green);max-width:18ch}
+  .label{font-weight:600;color:var(--gold);margin-bottom:14px}
+  .pair{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+  .chip{border:1.5px solid var(--line);background:#fff;padding:10px 18px;border-radius:999px;font:inherit;font-size:15px;cursor:pointer}
+  .chip[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+  .card{background:#F6F3E8;border-radius:28px;padding:44px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;border-top:8px solid var(--yellow)}
+  .card .dish{font-family:"Young Serif";font-size:38px;line-height:1.1;color:var(--green)}
+  .card .beer-pick{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;background:var(--yellow);padding:6px 12px;border-radius:999px}
+  .card .why{font-size:18px;margin-top:16px;max-width:42ch}
+  .meter{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;font-size:13px;color:var(--muted)}
+  .bar{height:6px;background:#E4DFCD;border-radius:3px;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--green);transition:width .5s}
+  .beers{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+  .beer{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .beer .ph{aspect-ratio:4/3;background-size:cover;background-position:center}
+  .beer .txt{padding:22px 22px 26px}
+  .beer h3{font-family:"Young Serif";font-weight:400;font-size:26px;color:var(--green)}
+  .beer p{color:var(--muted);margin-top:6px;font-size:15px}
+  .abv{font-size:13px;font-weight:600;color:var(--gold)}
+  .medal{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;border:1px solid var(--gold);color:var(--gold);padding:3px 10px;border-radius:999px}
+  .zero{background:var(--yellow);display:grid;place-items:center}
+  .zero img{width:46%}
+  .awards{background:var(--yellow);padding:72px 0}
+  .aw{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:40px;align-items:end}
+  .aw .big{font-family:"Young Serif";font-size:clamp(90px,11vw,150px);line-height:.85;color:var(--green)}
+  .aw .big small{display:block;font-family:"Work Sans";font-size:18px;font-weight:600;margin-top:14px;line-height:1.3;color:var(--ink)}
+  .aw div:not(.big){border-top:2px solid var(--green);padding-top:16px;font-size:15px}
+  .aw b{display:block;font-family:"Young Serif";font-weight:400;font-size:24px;color:var(--green);margin-bottom:4px}
+  .find{background:var(--green);color:#fff}
+  .find h2{color:var(--yellow)}
+  .find .label{color:#CDE3BF}
+  .find-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .search{display:flex;background:#fff;border-radius:999px;padding:6px;margin-top:28px}
+  .search input{flex:1;border:0;font:inherit;font-size:17px;padding:0 20px;background:none;outline:none;color:var(--ink)}
+  .search .btn{background:var(--yellow);color:var(--ink);border:0;cursor:pointer}
+  .cities{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.2);border-radius:20px;overflow:hidden}
+  .cities div{background:var(--green);padding:26px}
+  .cities b{font-family:"Young Serif";font-weight:400;font-size:24px;display:block}
+  .cities span{font-size:14px;color:#CDE3BF}
+  footer{background:var(--ink);color:#C9CFC9;padding:48px 0;font-size:14px}
+  footer .row{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+  footer img{width:56px}
+  @media(max-width:960px){.hero,.pair,.find-grid,.aw{grid-template-columns:1fr}.hero-img{min-height:320px}.beers{grid-template-columns:1fr 1fr}nav ul{display:none}}
+  @media(max-width:560px){.wrap{padding:0 20px}section{padding:72px 0}.beers,.cities{grid-template-columns:1fr}.beer .ph{aspect-ratio:16/9}.hero-copy{padding:48px 20px}.hero-img{min-height:280px}.card{padding:28px}nav .btn{padding:10px 16px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="spec">Concept A of 3 · early draft for discussion · confidential · <a href="index.html">back to overview</a></div>
+
+<div class="wrap">
+  <nav>
+    <img src="assets/cobra/cobra-logo-480.png" alt="Cobra World Beer">
+    <ul><li><a href="#pair">Pairings</a></li><li><a href="#beers">The beers</a></li><li><a href="#find">Find a venue</a></li><li><a href="#">Our story</a></li></ul>
+    <a class="btn btn-line" href="#find">Where to buy</a>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="hero-copy">
+    <p class="where">Now pouring in Australia</p>
+    <h1>Brewed for the table.</h1>
+    <p class="lede">Cobra is brewed with fewer bubbles for a smooth taste that sits alongside spice, char and big flavour without fighting them.</p>
+    <div class="ctas"><a class="btn btn-green" href="#pair">Find your pairing</a><a class="btn btn-line" href="#find">Pouring near me</a></div>
+  </div>
+  <div class="hero-img" role="img" aria-label="Cobra being poured over a table of Indian dishes"></div>
+</header>
+
+<section id="pair">
+  <div class="wrap pair">
+    <div>
+      <p class="label">The pairing table</p>
+      <h2>Pick a dish. We'll pour the right Cobra.</h2>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="card" aria-live="polite">
+      <div>
+        <div class="dish" id="dish"></div>
+        <span class="beer-pick" id="pick"></span>
+        <p class="why" id="why"></p>
+      </div>
+      <div class="meter">
+        <div>Heat<div class="bar"><i id="m1"></i></div></div>
+        <div>Richness<div class="bar"><i id="m2"></i></div></div>
+        <div>Char<div class="bar"><i id="m3"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="beers" style="padding-top:0">
+  <div class="wrap">
+    <p class="label">The range</p>
+    <h2>Four pours, all made for food.</h2>
+    <div class="beers">
+      <div class="beer"><div class="ph" style="background-image:url(assets/cobra/cobra-330-kitchen.jpg);background-position:22% center"></div><div class="txt"><div class="abv">4.5% bottled · 4.3% draught</div><h3>Cobra Premium</h3><p>Seven ingredients, fewer bubbles. The smooth original.</p><span class="medal">Grand Gold · Monde Selection</span></div></div>
+      <div class="beer"><div class="ph" style="background-image:url(assets/cobra/king-cobra.jpg);background-position:48% center"></div><div class="txt"><div class="abv">5.2% · Double fermented</div><h3>King Cobra</h3><p>Bottle-conditioned and full-bodied, for sharing.</p><span class="medal">Grand Gold · Monde Selection</span></div></div>
+      <div class="beer"><div class="ph" style="background-image:url(assets/cobra/malabar-pint.jpg)"></div><div class="txt"><div class="abv">4.7% · Small batch</div><h3>Malabar Blond IPA</h3><p>Spicy, peppery notes. Red meat and smoked fish.</p><span class="medal">Gold · Monde Selection</span></div></div>
+      <div class="beer"><div class="ph zero"><img src="assets/cobra/cobra-logo-480.png" alt=""></div><div class="txt"><div class="abv">0.0% · Alcohol free</div><h3>Cobra Zero</h3><p>Delicate, malty and sweet, with any meal.</p><span class="medal">Silver · Monde Selection</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="awards">
+  <div class="wrap aw">
+    <div class="big">146<small>gold and Grand Gold medals at Monde Selection since 2001</small></div>
+    <div><b>Crystal Prestige Trophy</b>2020, for ten consecutive years of Monde Selection quality awards.</div>
+    <div><b>Grand Gold</b>Cobra Premium and King Cobra.</div>
+    <div><b>International High Quality Trophy</b>Cobra Premium and Malabar Blond IPA.</div>
+  </div>
+</section>
+
+<section id="find" class="find">
+  <div class="wrap find-grid">
+    <div>
+      <p class="label">Find a venue</p>
+      <h2>On the menu at your local.</h2>
+      <p class="lede" style="margin-bottom:0">Search launch restaurants, bottle shops and delivery partners by suburb.</p>
+      <form class="search" onsubmit="return false"><input placeholder="Suburb or postcode" aria-label="Suburb or postcode"><button class="btn" type="submit">Search</button></form>
+    </div>
+    <div class="cities">
+      <div><b>Sydney</b><span>Harris Park · Parramatta · Surry Hills</span></div>
+      <div><b>Melbourne</b><span>Dandenong · Brunswick · CBD</span></div>
+      <div><b>Brisbane</b><span>Fortitude Valley · Woolloongabba</span></div>
+      <div><b>Perth</b><span>Northbridge · Fremantle</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <img src="assets/cobra/cobra-logo-480.png" alt="Cobra">
+    <p style="max-width:62ch">Enjoy responsibly. 18+ only. Product copy and photography © Cobra Beer, used for this pitch only. Venues and pairings are placeholders.</p>
+  </div>
+</footer>
+
+<script>
+const dishes={
+  "Butter chicken":{b:"Cobra Premium",why:"Creamy, gently spiced and rich. Fewer bubbles mean the lager cleans the palate without stripping the sauce.",m:[30,90,20]},
+  "Barramundi tikka":{b:"Malabar Blond IPA",why:"Smoky from the tandoor, bright with lime. Malabar's peppery notes pick up the char.",m:[45,40,85]},
+  "Lamb rogan josh":{b:"King Cobra",why:"Deep, slow and warming. King Cobra's full body stands up to the richness.",m:[55,85,30]},
+  "Masala dosa":{b:"Cobra Premium",why:"Crisp, tangy and potato-spiced. A smooth lager that won't fill you up before the second dosa.",m:[40,45,50]},
+  "Tandoori lamb cutlets":{b:"Malabar Blond IPA",why:"Red meat and fire. Exactly what Malabar's spicy finish was brewed for.",m:[50,60,90]},
+  "Dal tadka":{b:"Cobra Zero",why:"Comforting, everyday food. Zero's malty sweetness suits a weeknight.",m:[35,55,10]}
+};
+const chips=document.getElementById('chips');
+function pick(name){
+  const d=dishes[name];
+  document.getElementById('dish').textContent=name;
+  document.getElementById('pick').textContent="Pour: "+d.b;
+  document.getElementById('why').textContent=d.why;
+  ['m1','m2','m3'].forEach((id,i)=>document.getElementById(id).style.width=d.m[i]+'%');
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.textContent===name));
+}
+Object.keys(dishes).forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>pick(n);chips.appendChild(b)});
+pick("Butter chicken");
+</script>
+</body>
+</html>

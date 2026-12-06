@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobra Beer Australia · Website concepts (spec)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F6F4EF;--ink:#16181D;--mute:#5E626B;--line:#DEDAD1}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+  header.wrap{padding:80px 32px 56px;border-bottom:1px solid var(--line)}
+  .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:600}
+  h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(44px,6vw,80px);line-height:1;margin:18px 0 22px;letter-spacing:-.02em}
+  .intro{font-size:19px;color:var(--mute);max-width:62ch}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:56px 0}
+  a.c{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+  a.c:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(0,0,0,.4)}
+  .sw{height:200px;display:flex;align-items:flex-end;padding:22px;gap:8px}
+  .sw i{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+  .sw b{margin-left:auto;font-size:42px;line-height:1}
+  .body{padding:26px 26px 30px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .body h2{font-family:Fraunces,serif;font-size:28px;line-height:1.1}
+  .body p{color:var(--mute);font-size:15px}
+  .body ul{list-style:none;font-size:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+  .body li{padding:4px 0}.body li span{color:var(--mute);display:inline-block;width:88px}
+  .open{font-weight:600;font-size:14px;margin-top:8px}
+  section.wrap{padding:56px 32px;border-top:1px solid var(--line)}
+  h3{font-family:Fraunces,serif;font-size:32px;margin-bottom:22px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .two ul{padding-left:18px;color:var(--ink)}.two li{margin-bottom:10px}
+  .flag{background:#FFF6DA;border:1px solid #EAD48F;border-radius:14px;padding:22px 26px;font-size:15px}
+  footer{padding:40px 0 64px;color:var(--mute);font-size:13px}
+  @media(max-width:900px){.grid,.two{grid-template-columns:1fr}}
+  @media(max-width:560px){.wrap,header.wrap,section.wrap{padding-left:20px;padding-right:20px}header.wrap{padding-top:48px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="k">Prepared for Cobra Beer by MONARO8 · Early concepts · December 2026</p>
+  <h1>Cobra Beer,<br>landing in Australia.</h1>
+  <p class="intro">Three homepage directions for an Australian launch site. Each takes one idea that is already true about Cobra (made for food, extra smooth, a founder's story from 1989) and builds the site around it. All three now use Cobra's own logo, colours, photography and product copy. Layouts are early drafts, ready to refine once the full press kit arrives.</p>
+</header>
+
+<div class="wrap grid">
+  <a class="c" href="a-the-table.html">
+    <div class="sw" style="background:url(assets/cobra/cobra-660-table.jpg) center/cover"></div>
+    <div class="body">
+      <h2>A · Brewed for the Table</h2>
+      <p>Food first. Cobra is the beer you order <em>with</em> the meal. An interactive pairing tool picks the right beer from the range for each dish; the restaurant finder is the conversion goal.</p>
+      <ul><li><span>Audience</span>Diners, food lovers, venues</li><li><span>Tone</span>Cobra yellow, warm, menu-like</li><li><span>Converts</span>Venue search, trade enquiries</li></ul>
+      <div class="open">Open concept →</div>
+    </div>
+  </a>
+  <a class="c" href="b-summer.html">
+    <div class="sw" style="background:url(assets/cobra/cobra-330-kitchen.jpg) 25% center/cover"></div>
+    <div class="body">
+      <h2>B · Hot Day. Smooth Beer.</h2>
+      <p>Takes Cobra beyond the curry house and into the Aussie summer. "Fewer bubbles, more food" fronts the message, Malabar is pitched as the barbecue beer, and Curry Nights pop-ups bring in sign-ups.</p>
+      <ul><li><span>Audience</span>Mainstream 25–45 lager drinkers</li><li><span>Tone</span>Yellow, green, red; poster-bold</li><li><span>Converts</span>Email list, events, retail</li></ul>
+      <div class="open">Open concept →</div>
+    </div>
+  </a>
+  <a class="c" href="c-since-1989.html">
+    <div class="sw" style="background:url(assets/cobra/king-cobra.jpg) 55% center/cover"></div>
+    <div class="body">
+      <h2>C · Every Table Has a Story</h2>
+      <p>Premium heritage. The founder's story from 1989, told alongside the Australian restaurant families pouring Cobra first. Content-led: short films, chef recipes, "nominate your local".</p>
+      <ul><li><span>Audience</span>Indian-Australian community, premium diners</li><li><span>Tone</span>Deep green and gold, led by King Cobra</li><li><span>Converts</span>Nominations, restaurant finder, PR</li></ul>
+      <div class="open">Open concept →</div>
+    </div>
+  </a>
+</div>
+
+<section class="wrap">
+  <div class="two">
+    <div>
+      <h3>Why these three</h3>
+      <ul>
+        <li><b>A</b> is the safest fit. It stays with what made Cobra in the UK: being the beer of the Indian restaurant.</li>
+        <li><b>B</b> is the growth bet. In the UK, Cobra's owners tried to move it from niche to mainstream premium lager; Australia lets it launch that way from day one.</li>
+        <li><b>C</b> is the community play. Australia has a large and growing Indian diaspora, and a founder-led story gives PR something to run with.</li>
+        <li>Each one can be blended: for example, C's story page and A's pairing tool inside B's look and feel.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Questions for the first meeting</h3>
+      <ul>
+        <li>Who is running the AU launch: Molson Coors, a local distributor or an importer? Who signs off creative?</li>
+        <li>Channel priority: on-premise (restaurants) first, or retail as well?</li>
+        <li>Which of the range launches in Australia: Premium (bottle and draught), King Cobra, Malabar, Zero?</li>
+        <li>Press kit: brand guidelines, AU photography rights, and whether award badges can be used.</li>
+        <li>Launch cities and partner venues, plus timing.</li>
+        <li>Who reviews claims and age-gating under the ABAC code?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="border:0;padding-top:0">
+  <div class="flag"><b>About this draft:</b> the logo, photography, product copy, ABVs and award figures come from Cobra's website. Suburbs, venues, pairings, events, history dates and the launch year are placeholders until we have the press kit and launch plan. The awards copy on the website gives no total for all awards, so we'd like to confirm that figure.</div>
+</section>
+
+<footer class="wrap">Confidential. Early concepts prepared by MONARO8 for discussion with Cobra Beer. Brand assets © Cobra Beer.</footer>
+</body>
+</html>
