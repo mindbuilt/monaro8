@@ -10,10 +10,13 @@ const PAGES = {
   thesis: ['Find the problem. Build the&nbsp;fix.', 'How we work'],
   advisory: ['Independent digital and product advice for&nbsp;Canberra.', 'Digital advisory'],
   contact: ['Get in touch.', 'Contact'],
+  preview: ['A private preview, prepared for&nbsp;you.', 'Client preview'],
 };
+const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null; // e.g. ONLY=preview
 fs.mkdirSync(path.join(ROOT, 'og'), { recursive: true });
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
 for (const [slug, [h, k]] of Object.entries(PAGES)) {
+  if (ONLY && !ONLY.includes(slug)) continue;
   await p.goto(`${BASE}/tools/og.html?h=${encodeURIComponent(h)}&k=${encodeURIComponent(k)}`, { waitUntil: 'networkidle' });
   await p.waitForFunction(() => document.title === 'ready'); await p.waitForTimeout(400);
   await p.screenshot({ path: path.join(ROOT, 'og', `${slug}.png`) }); console.log('og', slug);

@@ -43,9 +43,34 @@ async function passwordOk(pass) {
   return same(hex(bits), PW_HASH);
 }
 
+// Link-preview fetchers (iMessage, WhatsApp, Slack, Facebook, LinkedIn...) can't log in,
+// so they get a generic MONARO8 card: no client name, nothing from behind the login.
+const PREVIEW_BOTS = /facebookexternalhit|Facebot|Twitterbot|Slackbot|WhatsApp|TelegramBot|LinkedInBot|Discordbot|SkypeUriPreview|Teams|Google-PageRenderer|Embedly|redditbot|Pinterest|Applebot/i;
+
+function shareCard(url) {
+  const title = 'A private preview from MONARO8';
+  const desc = 'Early work prepared for you. Open the link and log in with the details we sent you.';
+  const img = 'https://monaro8.com.au/og/preview.png';
+  return new Response(`<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8">
+<title>${title}</title><meta name="robots" content="noindex, nofollow">
+<meta name="description" content="${desc}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MONARO8">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
+<meta property="og:url" content="${url}"><meta property="og:image" content="${img}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${img}">
+<link rel="icon" href="/favicon.svg"></head><body></body></html>`, {
+    status: 200,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' },
+  });
+}
+
 export default async function middleware(request) {
-  const client = new URL(request.url).pathname.split('/')[2] || '';
+  const url = new URL(request.url);
+  const client = url.pathname.split('/')[2] || '';
   const header = request.headers.get('authorization') || '';
+  if (!header && PREVIEW_BOTS.test(request.headers.get('user-agent') || '')) return shareCard(url.origin + url.pathname);
   if (!client || !header.startsWith('Basic ')) return refuse();
 
   const cacheKey = client.toLowerCase() + ' ' + header;
